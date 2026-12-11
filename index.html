@@ -7,162 +7,85 @@
 <style>
 :root{--blue:#1556b8;--ink:#172d4b;--muted:#526781;--line:#dce6f2;--bg:#f4f7fc}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-button,a{-webkit-tap-highlight-color:transparent}
-button{font:inherit;cursor:pointer}
-a{color:#1556b8;text-underline-offset:3px;overflow-wrap:anywhere}
-button:focus-visible,a:focus-visible{outline:3px solid #f5a522;outline-offset:4px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,sans-serif}
 header{background:#fff;border-bottom:1px solid var(--line)}
-.top{max-width:1120px;margin:auto;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.brand{display:flex;align-items:center;gap:12px;color:#153f79;text-decoration:none;font-weight:800;line-height:1.25;font-size:14px;letter-spacing:.06em}
-.mark{width:39px;height:43px;border-radius:12px 12px 19px 12px;background:linear-gradient(140deg,#2b7dea,#164eaa);box-shadow:0 4px 0 #c4d6ee;display:grid;place-items:center;color:white;font-size:24px}
-.date{font-size:12px;color:var(--muted);white-space:nowrap}
+.top{max-width:1120px;margin:auto;padding:18px 22px;display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:12px;color:#153f79;text-decoration:none;font-weight:800;font-size:14px}
+.mark{width:39px;height:43px;border-radius:12px 12px 19px 12px;background:linear-gradient(140deg,#2b7dea,#164eaa);display:grid;place-items:center;color:white;font-size:24px}
 .shell{max-width:1120px;margin:auto;padding:24px 20px 50px}
-.hero{position:relative;overflow:hidden;background:linear-gradient(125deg,#103f8e,#2169ca);border:1px solid #2d6ac0;border-radius:26px;color:#fff;padding:34px 25px;margin-bottom:26px;box-shadow:0 10px 25px #174d8c18}
-.hero:after{content:"";position:absolute;width:200px;height:200px;border:38px solid #ffffff0c;border-radius:50%;right:-100px;top:-75px;pointer-events:none}
-.eyebrow{font-size:11px;letter-spacing:.17em;font-weight:800;text-transform:uppercase;margin:0 0 14px;color:#cadfff}
-.accent{display:flex;gap:7px;margin-bottom:22px}
-.accent i{height:5px;width:30px;border-radius:10px;background:#60d297}
-.accent i:nth-child(2){background:#ffb45b}
-.accent i:nth-child(3){background:#f5d75d}
-h1{font-size:clamp(29px,5.7vw,55px);line-height:1.12;letter-spacing:-.025em;margin:0 0 20px;max-width:700px}
-h1 span{color:#c5ddff;display:block;font-weight:400}
-.hero p:last-child{max-width:760px;margin-bottom:0;color:#ebf3ff}
+.hero{background:linear-gradient(125deg,#103f8e,#2169ca);border-radius:26px;color:#fff;padding:34px 25px;margin-bottom:26px}
+.hero h1{font-size:clamp(29px,5.7vw,55px);line-height:1.12;margin:0 0 20px}
+.hero h1 span{color:#c5ddff;display:block;font-weight:400}
+.hero p{max-width:760px;margin-bottom:0;color:#ebf3ff}
 .section-label{font-size:12px;letter-spacing:.14em;color:var(--muted);font-weight:750;margin:25px 0 14px}
 .homegrid{display:grid;gap:14px;grid-template-columns:1fr}
-.tile{display:flex;align-items:center;gap:15px;text-align:left;width:100%;padding:19px;border:1px solid #d4e0ef;border-radius:17px;background:linear-gradient(#fff,#edf3fc);box-shadow:0 5px 0 #d7e2f1,0 8px 15px #123f7510;color:#1a3c6b;transition:transform .15s,box-shadow .15s}
-.tile:hover{transform:translateY(-2px);box-shadow:0 7px 0 #d7e2f1,0 10px 18px #123f7514}
-.tile:active{transform:translateY(3px);box-shadow:0 2px 0 #d7e2f1}
+.tile{display:flex;align-items:center;gap:15px;text-align:left;width:100%;padding:19px;border:1px solid #d4e0ef;border-radius:17px;background:linear-gradient(#fff,#edf3fc);box-shadow:0 5px 0 #d7e2f1;color:#1a3c6b;cursor:pointer}
+.tile:hover{transform:translateY(-2px)}
 .num{font-size:14px;font-weight:800;border-radius:12px;min-width:44px;height:44px;display:grid;place-items:center;background:#e0ecff;color:#1455b0}
-.tile:nth-child(3n+2) .num{background:#e1f5eb;color:#16734a}
-.tile:nth-child(3n) .num{background:#fff0da;color:#985011}
 .tile:nth-child(8) .num{background:#fef3c7;color:#d97706}
-.tile strong{display:block;font-size:16px;line-height:1.4}
-.tile small{display:block;font-size:12px;color:var(--muted);margin-top:4px}
-.arrow{margin-left:auto;font-size:22px;color:#6888b5}
 .legend{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:30px}
-.legend h2{font-size:19px;margin:0 0 15px}
-.legend p{margin:14px 0;font-size:14px}
-.legend small{display:block;color:var(--muted);margin-top:5px}
-.badge{display:inline-block;font-size:10px;letter-spacing:.025em;font-weight:800;line-height:1.5;padding:5px 9px;border-radius:7px;border:1px solid;vertical-align:middle}
-.verified{background:#e6f6ee;color:#14613e;border-color:#bce4cf}
-.company{background:#eaf2ff;color:#2056a3;border-color:#c7dcfa}
-.unknown{background:#fff0e3;color:#98430d;border-color:#f7d1b0}
-.internal{background:#fff8d8;color:#755800;border-color:#e9d98c}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 11px;scrollbar-width:thin;scrollbar-color:#a4bddf transparent;margin-bottom:23px}
-.tab{flex:0 0 auto;border:1px solid #d0def0;background:linear-gradient(#fff,#edf3fb);color:#3d5676;border-radius:11px;padding:10px 13px;font-size:13px;font-weight:700;box-shadow:0 3px 0 #d6e0ed;white-space:nowrap}
-.tab[aria-selected=true]{background:linear-gradient(#2875d3,#1555ae);border-color:#1453a8;color:#fff;box-shadow:0 3px 0 #103d81}
-.chapter-head{padding:0 2px;margin-bottom:22px}
-.chapter-head .kicker{font-size:12px;font-weight:800;letter-spacing:.12em;color:#2861ae;margin:0 0 8px}
-.chapter-head h2{font-size:clamp(26px,4vw,36px);line-height:1.25;letter-spacing:-.025em;margin:0 0 10px}
-.chapter-head p{color:var(--muted);font-size:14px;margin:0}
+.badge{display:inline-block;font-size:10px;font-weight:800;padding:5px 9px;border-radius:7px;border:1px solid;vertical-align:middle;margin-bottom:8px}
+.verified{background:#e6f6ee;color:#14613e}.company{background:#eaf2ff;color:#2056a3}.unknown{background:#fff0e3;color:#98430d}.internal{background:#fff8d8;color:#755800}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 11px;margin-bottom:23px}
+.tab{border:1px solid #d0def0;background:#fff;color:#3d5676;border-radius:11px;padding:10px 13px;font-size:13px;font-weight:700;white-space:nowrap}
+.tab[aria-selected=true]{background:#2875d3;color:#fff}
+.chapter-head h2{font-size:clamp(26px,4vw,36px);margin:0 0 10px}
 .cards{display:grid;gap:15px}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;min-width:0}
-.card h3{font-size:18px;line-height:1.4;margin:0 0 12px}
-.card p{margin:12px 0 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h3{font-size:18px;margin:0 0 12px}
 .card ul{padding-left:20px;margin-bottom:0}
-.card li{margin:9px 0}
-.source{display:block;font-size:12px;color:var(--muted);margin-top:15px;padding-top:12px;border-top:1px solid #edf1f6}
-.caveat{font-size:13px;color:#62728a;margin-top:8px!important}
-.note{background:#fff9ea;border:1px solid #f0dfb6;border-left:4px solid #e7ae38;border-radius:12px;padding:16px 18px;font-size:14px;margin:18px 0}
-.packages{display:grid;gap:12px;margin-top:16px}
-.pack{border:1px solid #d9e5f4;border-radius:13px;overflow:hidden;background:#fafcff}
-.pack .row{padding:14px 16px;display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
-.pack strong{display:block}
-.pack .spec{font-size:14px;padding:0 16px 14px;color:#405c7e}
-.status{font-size:11px;color:#496583;border-radius:6px;background:#edf2f8;padding:4px 7px;white-space:nowrap}
-.status.open{color:#216140;background:#e3f4eb}
-.pack button{margin:0 16px 16px;padding:7px 12px;border-radius:8px;background:linear-gradient(#fff,#e7effa);box-shadow:0 3px 0 #d0ddef;border:1px solid #c9d8ec;color:#23538d;font-size:12px;font-weight:700}
 .income{width:100%;border-collapse:collapse;font-size:14px;margin-top:16px}
-.income th{text-align:left;font-size:12px;color:#4a6380;background:#eff5fd}
 .income th,.income td{padding:12px 8px;border-bottom:1px solid var(--line)}
-.income td:last-child{font-weight:800;color:#1955a5}
-.calc{background:#eef5ff;border:1px solid #cbdef7;border-radius:12px;padding:17px;margin-top:15px}
-.calc strong{font-size:21px;color:#1a55a5}
-.risk{counter-reset:risk}
-.risk .card{position:relative;padding-left:22px}
-.risk .card h3{display:flex;gap:12px;align-items:flex-start}
-.risk .card h3:before{counter-increment:risk;content:counter(risk,decimal-leading-zero);color:#b05a18;background:#fff0de;font-size:12px;padding:5px 8px;border-radius:8px;flex:none}
-.linklist{list-style:none;padding:0!important}
-.linklist li{padding:7px 0;border-bottom:1px solid #edf1f6}
-.linklist a{font-size:14px}
-.bottomnav{display:flex;justify-content:space-between;gap:14px;margin-top:26px}
-.bottomnav button{border:1px solid #ccdcee;border-radius:11px;background:linear-gradient(#fff,#edf3fc);padding:11px 15px;color:#24538a;font-size:13px;font-weight:750;box-shadow:0 3px 0 #d8e2ef}
-.bottomnav button:disabled{opacity:.4;cursor:default}
-footer{border-top:1px solid var(--line);background:#fff;padding:28px 22px;color:#64758b;font-size:12px}
-footer div{max-width:1080px;margin:auto}
-footer b{display:block;letter-spacing:.07em;color:#2c527f;margin-bottom:10px}
-.hidden,[hidden]{display:none!important}
-dialog{border:1px solid #d8e5f5;border-radius:20px;max-width:460px;width:calc(100% - 36px);padding:25px;color:var(--ink);box-shadow:0 20px 80px #102c4f50}
-dialog::backdrop{background:#132e536b;backdrop-filter:blur(3px)}
-dialog h2{font-size:23px;margin-top:0}
-dialog button{border:0;border-radius:10px;background:var(--blue);color:#fff;padding:11px 23px;width:100%;margin-top:15px}
-body:has(dialog[open]){overflow:hidden}
-@media(min-width:740px){.shell{padding:32px 30px 60px}.hero{padding:45px}.homegrid{grid-template-columns:1fr 1fr}.tile:last-child{grid-column:1/-1}.legend-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}.cards{grid-template-columns:1fr 1fr}.card.wide{grid-column:1/-1}.packages{grid-template-columns:repeat(3,1fr)}.risk{grid-template-columns:1fr}.hero p{font-size:17px}.top{padding:20px 30px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.bottomnav{display:flex;justify-content:space-between;margin-top:26px}
+.bottomnav button{border:1px solid #ccdcee;border-radius:11px;background:#fff;padding:11px 15px;color:#24538a;font-weight:750}
+footer{border-top:1px solid var(--line);background:#fff;padding:28px 22px;color:#64758b;font-size:12px;margin-top:30px}
+@media(min-width:740px){.homegrid{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr 1fr}.card.wide{grid-column:1/-1}}
 </style>
 </head>
 <body>
-<header>
-<div class="top">
-<a class="brand" href="#home" aria-label="Luminova Guide Book — Trang chủ"><span class="mark" aria-hidden="true">L</span><span>LUMINOVA<br>GUIDE BOOK</span></a>
-<span class="date">Tổng hợp · 20/11/2026</span>
-</div>
-</header>
+<header><div class="top"><a class="brand" href="#home"><span class="mark">L</span><span>LUMINOVA<br>GUIDE BOOK</span></a><span>Tổng hợp · 20/11/2026</span></div></header>
 <main class="shell">
 <div id="home">
-<section class="hero">
-<p class="eyebrow">Tài liệu tổng hợp · Luminova Green Compute</p>
-<div class="accent" aria-hidden="true"><i></i><i></i><i></i></div>
-<h1>LUMINOVA<span>GUIDE BOOK</span></h1>
-<p>Tổng hợp thông tin về Luminova Green Compute (lịch sử, định hướng, sản phẩm, cơ chế doanh thu, app, cách tính thu nhập, điểm cần lưu ý) giúp người tham gia nắm thông tin trước khi quyết định.</p>
-</section>
+<section class="hero"><h1>LUMINOVA<span>GUIDE BOOK</span></h1><p>Tổng hợp thông tin về Luminova Green Compute (lịch sử, định hướng, sản phẩm, cơ chế doanh thu, app, cách tính thu nhập, điểm cần lưu ý) giúp người tham gia nắm thông tin trước khi quyết định.</p></section>
 <p class="section-label">KHÁM PHÁ NỘI DUNG</p>
 <div class="homegrid" id="homegrid"></div>
-<section class="legend">
-<h2>Đọc đúng nhãn nguồn</h2>
-<div class="legend-grid">
-<p><span class="badge verified">[ĐÃ KIỂM CHỨNG]</span><small>Có đối chiếu nguồn được nêu; lưu ý phạm vi kiểm chứng đi kèm.</small></p>
-<p><span class="badge company">[CÔNG TY TUYÊN BỐ]</span><small>Thông tin do công ty công bố; không đồng nghĩa đã được xác minh độc lập.</small></p>
-<p><span class="badge unknown">[CHƯA KIỂM CHỨNG]</span><small>Thông tin hoặc điều kiện chưa được xác minh đầy đủ.</small></p>
-<p><span class="badge internal">[TÀI LIỆU NỘI BỘ]</span><small>Từ tài liệu người tổng hợp cung cấp; chưa kiểm chứng độc lập.</small></p>
-</div>
+<section class="legend"><h2>Đọc đúng nhãn nguồn</h2>
+<p><span class="badge verified">[ĐÃ KIỂM CHỨNG]</span> Có đối chiếu nguồn được nêu.</p>
+<p><span class="badge company">[CÔNG TY TUYÊN BỐ]</span> Thông tin do công ty công bố.</p>
+<p><span class="badge unknown">[CHƯA KIỂM CHỨNG]</span> Thông tin chưa được xác minh đầy đủ.</p>
+<p><span class="badge internal">[TÀI LIỆU NỘI BỘ]</span> Từ tài liệu người tổng hợp cung cấp.</p>
 </section>
 </div>
 <div id="reader" hidden>
-<nav class="tabs" id="tabs" role="tablist" aria-label="Các mục của tài liệu"></nav>
-<section id="panel" role="tabpanel" tabindex="-1"></section>
-<div class="bottomnav">
-<button id="prev" type="button">← Mục trước</button>
-<button id="backhome" type="button">Trang chủ</button>
-<button id="next" type="button">Mục sau →</button>
-</div>
+<nav class="tabs" id="tabs" role="tablist"></nav>
+<section id="panel" role="tabpanel"></section>
+<div class="bottomnav"><button id="prev">← Mục trước</button><button id="backhome">Trang chủ</button><button id="next">Mục sau →</button></div>
 </div>
 </main>
-<footer>
-<div><b>LUMINOVA GUIDE BOOK</b>Tổng hợp ngày 20/11/2026 từ nguồn công khai và tài liệu nội bộ do người tổng hợp cung cấp. Trang này chỉ tổng hợp thông tin, không phải tư vấn đầu tư.</div>
-</footer>
-<dialog id="packageDialog" aria-labelledby="dialogTitle">
-<h2 id="dialogTitle"></h2>
-<div id="dialogBody"></div>
-<button id="closeDialog" type="button">Đóng mô tả</button>
-</dialog>
+<footer><div><b>LUMINOVA GUIDE BOOK</b>Tổng hợp ngày 20/11/2026. Trang này chỉ tổng hợp thông tin, không phải tư vấn đầu tư.</div></footer>
 <script>
-const titles=['Lịch sử & vị trí','Định hướng & sản phẩm','Cơ chế doanh thu & các gói','App Luminova','Cách tính thu nhập nhà đầu tư','Điểm cần lưu ý','Nguồn & link', 'Gói Smini (Mới)'];
-const subs=['Pháp nhân, tên miền, văn phòng và đội ngũ','Mô hình hoạt động, công suất và kế hoạch','Nguồn thu công bố và phân bổ GPU','Cửa hàng ứng dụng, KYC và điều khoản','Số liệu từ tài liệu đào tạo nội bộ','Các thông tin cần cân nhắc trước quyết định','Tra cứu nguồn công khai và tài liệu nội bộ', 'Thông tin chi tiết về gói đầu tư mới (40 USD/phần)'];
+const titles=['Lịch sử & vị trí','Định hướng & sản phẩm','Cơ chế doanh thu & các gói','App Luminova','Cách tính thu nhập nhà đầu tư','Điểm cần lưu ý','Nguồn & link','Gói Smini (Mới)'];
+const subs=['Pháp nhân, tên miền, văn phòng và đội ngũ','Mô hình hoạt động, công suất và kế hoạch','Nguồn thu công bố và phân bổ GPU','Cửa hàng ứng dụng, KYC và điều khoản','Số liệu từ tài liệu đào tạo nội bộ','Các thông tin cần cân nhắc trước quyết định','Tra cứu nguồn công khai và tài liệu nội bộ','Thông tin chi tiết về gói đầu tư mới (40 USD/phần)'];
 const B=(k,t)=>'<span class="badge '+k+'">['+t+']</span>';
 const C=B('company','CÔNG TY TUYÊN BỐ'),V=B('verified','ĐÃ KIỂM CHỨNG'),U=B('unknown','CHƯA KIỂM CHỨNG'),I=B('internal','TÀI LIỆU NỘI BỘ');
-const a=(url,label)=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+'</a>';
-const web='https://luminovagreenai.com/vi/';
-const app='https://app.luminovagreenai.com';
-const card=(title,badge,body,source='',wide=false)=>'<article class="card '+(wide?'wide':'')+'"><h3>'+title+'</h3>'+badge+body+(source?'<small class="source">Nguồn: '+source+'</small>':'')+'</article>';
-const p=t=>'<p>'+t+'</p>';
-const ul=items=>'<ul>'+items.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
-const packages=[['S0','Trải nghiệm','Miễn phí, pool chung, không gắn GPU cụ thể','Đã mở'],['S1','Khởi điểm','1/400 năng lực H100','Đã mở'],['S2','Bứt phá','1/400 H200','“Đang lên kế hoạch” dù nhãn “Đã mở”'],['S3','Tiên phong','1/240 H200','Đang lên kế hoạch'],['X1','Tinh tú','1/200 B200','Đang lên kế hoạch'],['X2','Thiên khung','1/100 B200','Đang lên kế hoạch']];
-const packageHTML='<div class="packages">'+packages.map((x,i)=>'<div class="pack"><div class="row"><strong>'+x[0]+' · '+x[1]+'</strong>'+(i<2?'<span class="status open">Đã mở</span>':'')+'</div><div class="spec">'+x[2]+'<br><small>'+x[3]+'</small></div><button type="button" data-pack="'+i+'">Xem mô tả</button></div>').join('')+'</div>';
+const card=(title,badge,body,source='',wide=false)=>'<article class="card '+(wide?'wide':'')+'"><h3>'+title+'</h3>'+badge+body+(source?'<small>Nguồn: '+source+'</small>':'')+'</article>';
+const p=t=>'<p>'+t+'</p>', ul=items=>'<ul>'+items.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
 const pages=[];
-pages[0]=card('Pháp nhân',V,p('<strong>Luminova Green Compute Limited (曜新綠算有限公司)</strong>, Hong Kong, BRN <strong>80445169</strong>, thành lập <strong>21/05/2026</strong>, TNHH tư nhân, trạng thái <strong>Live</strong>.')+p('2 danh bạ HK độc lập cùng ghi.')+'<p class="caveat">Đã kiểm chứng qua danh bạ, chưa đối chiếu trích lục chính thức.</p>',a('https://hkcorporationsearch.com/business/80445169','HK Corporation Search')+'; '+a('https://ltddir.com/companies/luminova-green-compute-limited/','LTDDIR'))+card('Tên miền',V,p('<strong>luminovagreenai.com</strong> đăng ký <strong>27/05/2026</strong>.'),a('https://who.is/whois/luminovagreenai.com','who.is'))+card('Câu chuyện phát triển',C,p('Công ty tự kể: khởi nguồn khoảng <strong>2016</strong>, dự án đầu <strong>2017-2018</strong>, Brazil <strong>2019-2020</strong>, <strong>2026</strong> đặt trụ sở toàn cầu tại Hong Kong.')+'<p class="caveat">Chưa nối được với pháp nhân 5/2026.</p>','Sách trắng chương 4')+card('Văn phòng',U,p('Website ghi <strong>Tầng 6 Hyatt Commercial Building, Mong Kok</strong> và <strong>402F Tầng 4 Two IFC, Central</strong> (trang contact); danh bạ LTDDIR ghi <strong>Room 602, 6/F Kai Yue Commercial Building, 2C Argyle Street, Mong Kok</strong>.')+'<p class="caveat">Chưa kiểm chứng thực địa.</p>','Trang contact; LTDDIR')+card('Đội ngũ 7 lãnh đạo',C,ul(['Chen Wei — Founder & Chairman','Lin Jiayi — Co-Founder & CEO','Dr. Suharto Wijaya — Co-Founder & CTO','Alexander Rowan — CFO','Chen Siyuan — CMO','Minh Tam Nguyen — Chief Compliance Officer','Marco Santos — COO'])+'<p class="caveat">Chưa xác minh độc lập.</p>','Trang team',true)+card('Giấy phép chào bán đầu tư',U,p('Chưa xác minh được giấy phép chào bán đầu tư nào.'),'',true);
-pages[1]=card('Slogan',C,p('“Biến Năng lượng Sạch thành Nền tảng của Nền văn minh Thông minh”'))+card('Mô hình',C,ul(['Điện mặt trời + lưu trữ + vận hành','GPU compute xanh (training/inference/rendering)','Carbon và giá trị số gắn tài sản']))+card('Công suất tự ghi',C,ul(['TQ <strong>110 MW</strong>','Brazil <strong>65 MW</strong> (<strong>30</strong> đang xây)','Nam Phi <strong>30 MW</strong>','Malaysia <strong>29,99 MW</strong> (hòa lưới <strong>11/2026</strong>)','Tổng <strong>~235 MW</strong> gồm vận hành + đang xây'])+p('Homepage <strong>23 MWh</strong> vs sách trắng <strong>38 MWh</strong> (chưa thống nhất).')+'<p class="caveat">Công ty tuyên bố, chưa kiểm toán.</p>','Sách trắng 4.3; homepage')+card('Roadmap',C,p('<strong>Kế hoạch chưa phải kết quả.</strong>')+ul(['<strong>2026</strong> mục tiêu <strong>350 MW</strong>, ưu tiên Việt Nam','Cuối <strong>2029</strong> hơn <strong>800 MW</strong> vận hành, hơn <strong>5 triệu người dùng</strong>','Sau <strong>2029</strong> lò phản ứng mô-đun nhỏ, GPU mới, carbon removal','Mở rộng có điều kiện: AI tools, cloud, kỹ năng số, kết nối doanh nghiệp']))+card('Cộng đồng',C,p('Mục tiêu <strong>50.000 người</strong>.')+'<p class="caveat">Chưa phải số đạt được.</p>','',true);
-pages[2]=card('Nguồn thu công bố',C,ul(['Bán điện','Bán compute GPU theo mức sử dụng: B2B trả theo dùng/dự trữ/cụm riêng, trừ điện, cooling, mạng, O&M, khấu hao, thuế','Carbon & giá trị số']))+card('Về tăng trưởng người dùng',C,p('Sách trắng: “tăng trưởng người dùng không phải điều kiện tiên quyết cho tính xác thực doanh thu”.'),'Sách trắng')+card('6 gói sản phẩm',C,p('Trang products: bấm nút chỉ ra hộp thoại mô tả, <strong>KHÔNG có giá công khai</strong>.')+packageHTML,'Trang products',true)+card('Phân bổ GPU không phải lãi suất',U,p('Tỷ lệ <strong>1/400, 1/240...</strong> là phân bổ GPU, <strong>KHÔNG phải lãi suất</strong>. Giá, vốn tối thiểu, hoa hồng không công khai trên web.'),'',true);
-pages[3]=card('Google Play · Luminova',V,p('<strong>100+</strong> lượt tải, phát hành <strong>17/07/2026</strong>, <strong>Android 7.0+</strong>.')+p('Mã ứng dụng: luminova.com.example.myapp'),a('https://play.google.com/store/apps/details?id=luminova.com.example.myapp','Google Play'))+card('App Store · Luminova AI',V,p('<strong>5.0/5</strong> từ <strong>2 đánh giá</strong>, ra <strong>10/08/2026</strong>, <strong>iOS 12+</strong>.')+p('Bundle: com.lnvgc.luminova'),a('https://apps.apple.com/us/app/luminova-ai/id6790728075','App Store'))+card('Web app',C,p('“Đăng nhập để xem sản phẩm, thu nhập và thông tin tài khoản”.')+p('Đăng ký: tên người dùng, email, mật khẩu <strong>8-20 ký tự chữ+số</strong>, mã xác minh email, mã mời.'),a(app,'app.luminovagreenai.com'))+card('KYC',C,p('Theo chính sách bảo mật <strong>2.2</strong>: họ tên thật, giấy tờ tùy thân, ảnh giấy tờ, xác minh khuôn mặt/sinh trắc nếu áp dụng.'),'Chính sách bảo mật 2.2')+card('Thỏa thuận người dùng',C,ul(['<strong>Điều 8.2:</strong> có thưởng mời, quyền lợi đội nhóm, cấp bậc, cách tính hiển thị trong App','<strong>Điều 7.3:</strong> công ty được xét duyệt/trì hoãn/từ chối giao dịch nạp/rút','<strong>Điều 8.3:</strong> được hủy/thu hồi/đóng băng thưởng bất thường']),'Thỏa thuận người dùng',true)+card('Telegram CSKH',C,p(a('https://t.me/LuminovaGc_1','t.me/LuminovaGc_1')+' — tài khoản liên hệ, <strong>không phải kênh</strong>.'),'',true);
-pages[4]=card('Phạm vi tài liệu',I,p('Toàn bộ phần này từ <strong>3 tài liệu đào tạo nội bộ</strong> do người tổng hợp cung cấp <strong>20/11/2026</strong>; <strong>chưa kiểm chứng độc lập</strong>. Đối chiếu số với Luminova_APP.pdf, ưu tiên số PDF.'),'Hướng dẫn App; Hướng dẫn Trưởng VP Thành phố; Hướng dẫn người dùng nội bộ & phụ trách VP Đại diện',true)+card('S1 · Quyền chia sẻ thu nhập',I,p('<strong>80 USD/suất</strong>, tối đa <strong>2 suất/người</strong> giai đoạn thử nghiệm nội bộ; quyền chia sẻ thu nhập <strong>3 năm</strong>, tương ứng <strong>1/400 GPU H100</strong>.')+p('<strong>KHÔNG sở hữu GPU, không cổ phần, tiền mua KHÔNG hoàn lại.</strong>'),'Luminova_APP.pdf, trang 2',true)+card('Thu nhập hiển thị hàng ngày',I,'<table class="income"><thead><tr><th>Giai đoạn</th><th>Tỷ lệ</th><th>USD/ngày</th></tr></thead><tbody><tr><td>Ngày 1-30</td><td>1,8%</td><td>1,44</td></tr><tr><td>Ngày 31-75</td><td>2,2%</td><td>1,76</td></tr><tr><td>Từ ngày 76</td><td>3,0%</td><td>2,40</td></tr></tbody></table>'+p('Chu kỳ <strong>24h</strong>, không nhận trong <strong>24h</strong> thì tạm dừng.'),'Luminova_APP.pdf, trang 4-6',true)+card('Bảo trì',I,p('<strong>6 USD mỗi 30 ngày/suất</strong> (<strong>2 gói x 3 USD</strong>), trừ từ số dư.'),'Luminova_APP.pdf, trang 7')+card('Rút & nạp',I,p('Rút: miễn phí <strong>1 lần/tháng</strong>, thêm phí <strong>10-20%</strong>; ngưỡng rút <strong>20 USD</strong>. Nạp tối thiểu <strong>20 USD</strong> qua VietQR.'),'Luminova_APP.pdf, trang 5-8')+card('Mốc hoàn vốn gộp minh họa',I,p('Hoàn vốn khoảng <strong>ngày 51</strong>:')+'<div class="calc">30 x 1,44 + 21 x 1,76<br><strong>≈ 80,16 USD</strong></div>'+p('Đây là số gộp trước chi phí, không phải hoàn lại tiền mua.'),'Luminova_APP.pdf, trang 5')+card('Ví dụ 1 suất trọn hạn 3 năm',I,p('<strong>43,20 + 79,20 + 2.448,00 = 2.570,40 USD gộp</strong>; trừ bảo trì <strong>~36 lần x 6 = 216 USD</strong>; còn <strong>~2.354 USD</strong>, gấp <strong>~29 lần vốn</strong> (chưa kể phí rút vượt hạn mức).')+'<p class="caveat">Ví dụ tính theo số liệu tài liệu nội bộ, không phải cam kết thu nhập.</p>')+card('S0 dùng thử',I,p('Miễn phí, <strong
+pages[0]=card('Pháp nhân',V,p('Luminova Green Compute Limited (Hong Kong), BRN 80445169, thành lập 21/05/2026, Live.'))+card('Tên miền',V,p('luminovagreenai.com đăng ký 27/05/2026.'))+card('Đội ngũ',C,ul(['Chen Wei — Chairman','Lin Jiayi — CEO','Dr. Suharto Wijaya — CTO','Alexander Rowan — CFO','Chen Siyuan — CMO','Minh Tam Nguyen — CCO','Marco Santos — COO']),'Trang team',true);
+pages[1]=card('Slogan',C,p('“Biến Năng lượng Sạch thành Nền tảng của Nền văn minh Thông minh”'))+card('Mô hình',C,ul(['Điện mặt trời + lưu trữ + vận hành','GPU compute xanh','Carbon và giá trị số']))+card('Công suất',C,ul(['TQ 110 MW','Brazil 65 MW','Nam Phi 30 MW','Malaysia 29.99 MW']))+card('Roadmap',C,ul(['2026 mục tiêu 350 MW','Cuối 2029 hơn 800 MW']));
+pages[2]=card('Nguồn thu',C,ul(['Bán điện','Bán compute GPU','Carbon & giá trị số']))+card('6 gói sản phẩm',C,p('Trang products: KHÔNG có giá công khai.'),'',true)+card('Phân bổ GPU',U,p('Tỷ lệ 1/400... là phân bổ GPU, KHÔNG phải lãi suất.'),'',true);
+pages[3]=card('Google Play',V,p('100+ lượt tải, phát hành 17/07/2026.'))+card('App Store',V,p('5.0/5 từ 2 đánh giá, ra 10/08/2026.'))+card('Web app',C,p('Đăng nhập để xem sản phẩm, thu nhập.'))+card('KYC',C,p('Họ tên thật, giấy tờ tùy thân, xác minh khuôn mặt.'));
+pages[4]=card('Phạm vi',I,p('Toàn bộ phần này từ 3 tài liệu đào tạo nội bộ; chưa kiểm chứng độc lập.'),'',true)+card('S1',I,p('80 USD/suất, tối đa 2 suất/người; quyền chia sẻ thu nhập 3 năm.'))+card('Thu nhập',I,'<table class="income"><tr><th>Giai đoạn</th><th>USD/ngày</th></tr><tr><td>Ngày 1-30</td><td>1.44</td></tr><tr><td>Ngày 31-75</td><td>1.76</td></tr><tr><td>Từ ngày 76</td><td>2.40</td></tr></table>', '', true);
+pages[5]=card('Rủi ro pháp lý',U,p('Công ty thành lập 21/05/2026, rất mới.'))+card('Rủi ro tài chính',U,p('Thu nhập cố định 1.8-3.0%/ngày, chưa thấy cơ chế giải thích nguồn bù.'))+card('Rủi ro rút tiền',I,p('Phí rút vượt hạn mức 10-20%; công ty được trì hoãn/từ chối rút.'),'',true);
+pages[6]=card('Website',C,p('luminovagreenai.com/vi/'),'',true)+card('Web app',C,p('app.luminovagreenai.com'),'',true)+card('Tài liệu nội bộ',I,p('3 PDF do người tổng hợp cung cấp.'),'',true);
+pages[7]=card('Gói Smini (Mới)',C,p('<strong>Giá:</strong> 40 USD/phần. <strong>Thời hạn:</strong> 18 tháng. <strong>Tỷ lệ:</strong> Tương đương 1/800 NVIDIA H100. <strong>Giới hạn:</strong> Tối đa 1 phần/người.')+p('<strong>Lý do ra mắt:</strong> Mang đến lựa chọn có giá thấp hơn cho người có ngân sách hạn chế.'))+card('Thu nhập theo giai đoạn',C,'<table class="income"><tr><th>Giai đoạn</th><th>Tỷ suất</th><th>USD/ngày</th><th>30 ngày</th></tr><tr><td>1</td><td>2.0%</td><td>0.80</td><td>24.00</td></tr><tr><td>2</td><td>2.2%</td><td>0.88</td><td>26.40</td></tr><tr><td>3</td><td>2.5%</td><td>1.00</td><td>30.00</td></tr></table>', '', true);
+let current=-1;const home=document.getElementById('home'),reader=document.getElementById('reader'),panel=document.getElementById('panel'),tabs=document.getElementById('tabs');
+document.getElementById('homegrid').innerHTML=titles.map((t,i)=>'<button class="tile" data-go="'+i+'"><span class="num">0'+(i+1)+'</span><span><strong>'+t+'</strong><small>'+subs[i]+'</small></span></button>').join('');
+tabs.innerHTML='<button class="tab" data-home>⌂ Trang chủ</button>'+titles.map((t,i)=>'<button class="tab" data-go="'+i+'">'+(i+1)+'. '+t+'</button>').join('');
+function render(){const m=location.hash.match(/^#tab-([1-8])$/);current=m?Number(m[1])-1:-1;home.hidden=current!==-1;reader.hidden=current===-1;if(current>=0){panel.innerHTML='<div class="chapter-head"><h2>'+titles[current]+'</h2><p>'+subs[current]+'</p></div><div class="cards">'+pages[current]+'</div>';document.getElementById('prev').disabled=current===0;document.getElementById('next').disabled=current===7}window.scrollTo(0,0)}
+function go(i){location.hash=i<0?'home':'tab-'+(i+1)}
+document.addEventListener('click',e=>{const n=e.target.closest('[data-go]');if(n)go(Number(n.dataset.go));if(e.target.closest('[data-home]'))go(-1)});
+document.getElementById('prev').onclick=()=>go(current-1);document.getElementById('next').onclick=()=>go(current+1);document.getElementById('backhome').onclick=()=>go(-1);window.addEventListener('hashchange',render);render();
+</script>
+</body>
+</html>
