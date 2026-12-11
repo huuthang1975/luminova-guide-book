@@ -7,42 +7,43 @@
 <style>
 :root{--blue:#1556b8;--ink:#172d4b;--muted:#526781;--line:#dce6f2;--bg:#f4f7fc}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,sans-serif}
-header{background:#fff;border-bottom:1px solid var(--line)}
+body{margin:0;background:linear-gradient(135deg, #f4f7fc 0%, #e6eef9 100%);color:var(--ink);font:16px/1.7 system-ui,-apple-system,sans-serif; min-height: 100vh;}
+header{background:rgba(255,255,255,0.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line); position: sticky; top: 0; z-index: 100;}
 .top{max-width:1120px;margin:auto;padding:18px 22px;display:flex;justify-content:space-between;align-items:center}
 .brand{display:flex;align-items:center;gap:12px;color:#153f79;text-decoration:none;font-weight:800;font-size:14px}
 .mark{width:39px;height:43px;border-radius:12px 12px 19px 12px;background:linear-gradient(140deg,#2b7dea,#164eaa);display:grid;place-items:center;color:white;font-size:24px;box-shadow:0 4px 0 #c4d6ee;}
 .shell{max-width:1120px;margin:auto;padding:24px 20px 50px}
-.hero{background:linear-gradient(125deg,#103f8e,#2169ca);border-radius:26px;color:#fff;padding:34px 25px;margin-bottom:26px;box-shadow:0 10px 25px rgba(16,63,142,0.3);}
+.hero{background:linear-gradient(125deg,#103f8e,#2169ca);border-radius:26px;color:#fff;padding:34px 25px;margin-bottom:26px;box-shadow:0 15px 30px rgba(16,63,142,0.3);position:relative;overflow:hidden;}
+.hero::after {content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%); transform: rotate(30deg); pointer-events: none;}
 .hero h1{font-size:clamp(29px,5.7vw,55px);line-height:1.12;margin:0 0 20px}
 .hero h1 span{color:#c5ddff;display:block;font-weight:400}
 .hero p{max-width:760px;margin-bottom:0;color:#ebf3ff}
-.section-label{font-size:12px;letter-spacing:.14em;color:var(--muted);font-weight:750;margin:25px 0 14px}
-.homegrid{display:grid;gap:14px;grid-template-columns:1fr}
-.tile{display:flex;align-items:center;gap:15px;text-align:left;width:100%;padding:19px;border:1px solid #d4e0ef;border-radius:17px;background:linear-gradient(#fff,#edf3fc);box-shadow:0 5px 0 #d7e2f1, 0 8px 15px rgba(18,63,117,0.1);color:#1a3c6b;cursor:pointer;transition:transform .15s, box-shadow .15s;}
-.tile:hover{transform:translateY(-2px);box-shadow:0 7px 0 #d7e2f1, 0 10px 18px rgba(18,63,117,0.15);}
-.tile:active{transform:translateY(3px);box-shadow:0 2px 0 #d7e2f1;}
-.num{font-size:14px;font-weight:800;border-radius:12px;min-width:44px;height:44px;display:grid;place-items:center;background:#e0ecff;color:#1455b0;box-shadow:inset 0 -2px 0 rgba(0,0,0,0.1);}
+.section-label{font-size:13px;letter-spacing:.14em;color:var(--muted);font-weight:800;margin:25px 0 14px}
+.homegrid{display:grid;gap:16px;grid-template-columns:1fr}
+.tile{display:flex;align-items:center;gap:15px;text-align:left;width:100%;padding:20px;border:1px solid #d4e0ef;border-radius:17px;background:linear-gradient(#fff,#f4f8fd);box-shadow:0 6px 0 #d7e2f1, 0 10px 20px rgba(18,63,117,0.08);color:#1a3c6b;cursor:pointer;transition:all .2s ease;}
+.tile:hover{transform:translateY(-3px);box-shadow:0 9px 0 #d7e2f1, 0 15px 25px rgba(18,63,117,0.15);}
+.tile:active{transform:translateY(4px);box-shadow:0 2px 0 #d7e2f1;}
+.num{font-size:15px;font-weight:800;border-radius:12px;min-width:44px;height:44px;display:grid;place-items:center;background:#e0ecff;color:#1455b0;box-shadow:inset 0 -3px 0 rgba(0,0,0,0.1);}
 .tile:nth-child(8) .num{background:#fef3c7;color:#d97706}
-.legend{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:30px;box-shadow:0 4px 10px rgba(0,0,0,0.02);}
-.badge{display:inline-block;font-size:10px;font-weight:800;padding:5px 9px;border-radius:7px;border:1px solid;vertical-align:middle;margin-bottom:8px;margin-right:8px}
+.legend{background:rgba(255,255,255,0.8);border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:30px;box-shadow:0 4px 10px rgba(0,0,0,0.02);}
+.badge{display:inline-block;font-size:11px;font-weight:800;padding:5px 9px;border-radius:7px;border:1px solid;vertical-align:middle;margin-bottom:8px;margin-right:8px}
 .verified{background:#e6f6ee;color:#14613e}.company{background:#eaf2ff;color:#2056a3}.unknown{background:#fff0e3;color:#98430d}.internal{background:#fff8d8;color:#755800}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 11px;margin-bottom:23px;scrollbar-width:thin;}
-.tab{border:1px solid #d0def0;background:linear-gradient(#fff,#edf3fb);color:#3d5676;border-radius:11px;padding:10px 13px;font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 3px 0 #d6e0ed;transition:all 0.1s;}
-.tab:active{transform:translateY(2px);box-shadow:0 1px 0 #d6e0ed;}
-.tab[aria-selected=true]{background:linear-gradient(#2875d3,#1555ae);color:#fff;box-shadow:0 3px 0 #103d81;border-color:#1453a8;}
-.chapter-head h2{font-size:clamp(26px,4vw,36px);margin:0 0 10px}
-.cards{display:grid;gap:15px}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 4px 12px rgba(0,0,0,0.03);}
-.card h3{font-size:18px;margin:0 0 12px}
+.tabs{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;margin-bottom:23px;scrollbar-width:thin;}
+.tab{border:1px solid #d0def0;background:linear-gradient(#fff,#edf3fb);color:#3d5676;border-radius:12px;padding:10px 15px;font-size:14px;font-weight:700;white-space:nowrap;box-shadow:0 4px 0 #d6e0ed;transition:all 0.1s; cursor: pointer;}
+.tab:active{transform:translateY(3px);box-shadow:0 1px 0 #d6e0ed;}
+.tab[aria-selected=true]{background:linear-gradient(#2875d3,#1555ae);color:#fff;box-shadow:0 4px 0 #103d81;border-color:#1453a8;}
+.chapter-head h2{font-size:clamp(26px,4vw,36px);margin:0 0 10px;color: var(--blue);}
+.cards{display:grid;gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 8px 24px rgba(0,0,0,0.04);}
+.card h3{font-size:19px;margin:0 0 12px; color: #103f8e;}
 .card ul{padding-left:20px;margin-bottom:0}
-.income{width:100%;border-collapse:collapse;font-size:14px;margin-top:16px;text-align:center}
-.income th,.income td{padding:12px 8px;border:1px solid #dce6f2;text-align:center}
-.income th{background:#f4f7fc;font-weight:bold}
-.bottomnav{display:flex;justify-content:space-between;margin-top:26px}
-.bottomnav button{border:1px solid #ccdcee;border-radius:11px;background:linear-gradient(#fff,#edf3fc);padding:11px 15px;color:#24538a;font-weight:750;box-shadow:0 3px 0 #d8e2ef;cursor:pointer;}
-.bottomnav button:active{transform:translateY(2px);box-shadow:0 1px 0 #d8e2ef;}
-footer{border-top:1px solid var(--line);background:#fff;padding:28px 22px;color:#64758b;font-size:12px;margin-top:30px}
+.income{width:100%;border-collapse:collapse;font-size:15px;margin-top:16px;text-align:center;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.05);}
+.income th,.income td{padding:14px 10px;border:1px solid #dce6f2;text-align:center}
+.income th{background:#eff5fd;font-weight:bold;color:#1a55a5;}
+.bottomnav{display:flex;justify-content:space-between;margin-top:30px}
+.bottomnav button{border:1px solid #ccdcee;border-radius:12px;background:linear-gradient(#fff,#edf3fc);padding:12px 18px;color:#24538a;font-weight:750;box-shadow:0 4px 0 #d8e2ef;cursor:pointer;transition:all 0.1s;}
+.bottomnav button:active{transform:translateY(3px);box-shadow:0 1px 0 #d8e2ef;}
+footer{border-top:1px solid var(--line);background:#fff;padding:28px 22px;color:#64758b;font-size:13px;margin-top:30px;text-align:center;}
 @media(min-width:740px){.homegrid{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr 1fr}.card.wide{grid-column:1/-1}}
 </style>
 </head>
@@ -66,26 +67,26 @@ footer{border-top:1px solid var(--line);background:#fff;padding:28px 22px;color:
 <div class="bottomnav"><button id="prev">← Mục trước</button><button id="backhome">Trang chủ</button><button id="next">Mục sau →</button></div>
 </div>
 </main>
-<footer><div><b>LUMINOVA GUIDE BOOK</b>Tổng hợp ngày 20/11/2026. Trang này chỉ tổng hợp thông tin, không phải tư vấn đầu tư.</div></footer>
+<footer><div><b>LUMINOVA GUIDE BOOK</b><br>Tổng hợp ngày 20/11/2026. Trang này chỉ tổng hợp thông tin, không phải tư vấn đầu tư.</div></footer>
 <script>
-const titles=['Lịch sử & vị trí','Định hướng & sản phẩm','Cơ chế doanh thu & các gói','App Luminova','Cách tính thu nhập nhà đầu tư','Điểm cần lưu ý','Nguồn & link','Gói Smini (Mới)','Cơ chế thưởng & Hoa hồng'];
+const titles=['📜 Lịch sử & vị trí','🚀 Định hướng & sản phẩm','💰 Cơ chế doanh thu & các gói','📱 App Luminova','📊 Cách tính thu nhập nhà đầu tư','⚠️ Điểm cần lưu ý','🔗 Nguồn & link','💎 Gói Smini (Mới)','🤝 Cơ chế thưởng & Hoa hồng'];
 const subs=['Pháp nhân, tên miền, văn phòng và đội ngũ','Mô hình hoạt động, công suất và kế hoạch','Nguồn thu công bố và phân bổ GPU','Cửa hàng ứng dụng, KYC và điều khoản','Số liệu từ tài liệu đào tạo nội bộ','Các thông tin cần cân nhắc trước quyết định','Tra cứu nguồn công khai và tài liệu nội bộ','Thông tin chi tiết về gói đầu tư mới (40 USD/phần)','Các bước hưởng hoa hồng và cấp thưởng'];
 const B=(k,t)=>'<span class="badge '+k+'">['+t+']</span>';
 const C=B('company','CÔNG TY TUYÊN BỐ'),V=B('verified','ĐÃ KIỂM CHỨNG'),U=B('unknown','CHƯA KIỂM CHỨNG'),I=B('internal','TÀI LIỆU NỘI BỘ');
-const card=(title,badge,body,source='',wide=false)=>'<article class="card '+(wide?'wide':'')+'"><h3>'+title+'</h3>'+badge+body+(source?'<small style="display:block; margin-top:10px; color:#666;">Nguồn: '+source+'</small>':'')+'</article>';
+const card=(title,badge,body,source='',wide=false)=>'<article class="card '+(wide?'wide':'')+'"><h3>'+title+'</h3>'+badge+body+(source?'<small style="display:block; margin-top:15px; color:#666; font-style: italic;">Nguồn: '+source+'</small>':'')+'</article>';
 const p=t=>'<p>'+t+'</p>', ul=items=>'<ul>'+items.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
 const pages=[];
 pages[0]=card('Pháp nhân',V,p('Luminova Green Compute Limited (Hong Kong), BRN 80445169, thành lập 21/05/2026, Live.'))+card('Tên miền',V,p('luminovagreenai.com đăng ký 27/05/2026.'))+card('Đội ngũ',C,ul(['Chen Wei — Chairman','Lin Jiayi — CEO','Dr. Suharto Wijaya — CTO','Alexander Rowan — CFO','Chen Siyuan — CMO','Minh Tam Nguyen — CCO','Marco Santos — COO']),'Trang team',true);
 pages[1]=card('Slogan',C,p('“Biến Năng lượng Sạch thành Nền tảng của Nền văn minh Thông minh”'))+card('Mô hình',C,ul(['Điện mặt trời + lưu trữ + vận hành','GPU compute xanh','Carbon và giá trị số']))+card('Công suất',C,ul(['TQ 110 MW','Brazil 65 MW','Nam Phi 30 MW','Malaysia 29.99 MW']))+card('Roadmap',C,ul(['2026 mục tiêu 350 MW','Cuối 2029 hơn 800 MW']));
-pages[2]=card('Nguồn thu',C,ul(['Bán điện','Bán compute GPU','Carbon & giá trị số']))+card('Các gói sản phẩm',C,p('Hiện tại có 2 gói chính: <strong>Smini (40$)</strong> và <strong>S1</strong>. Gói S0 dùng để trải nghiệm miễn phí 7 ngày. Ngoài ra còn 4 gói khác đang trong giai đoạn thử nghiệm.'),'',true)+card('Phân bổ GPU',U,p('Tỷ lệ 1/400... là phân bổ GPU, KHÔNG phải lãi suất.'),'',true);
+pages[2]=card('Nguồn thu',C,ul(['Bán điện','Bán compute GPU','Carbon & giá trị số']))+card('Các gói sản phẩm',C,p('Hiện tại có 2 gói chính: <strong>Smini (40$)</strong> và <strong>S1 (80$)</strong>. Gói S0 dùng để trải nghiệm miễn phí 7 ngày. Ngoài ra còn 4 gói khác đang trong giai đoạn thử nghiệm.'),'',true)+card('Phân bổ GPU',U,p('Tỷ lệ 1/400... là phân bổ GPU, KHÔNG phải lãi suất.'),'',true);
 pages[3]=card('Google Play',V,p('100+ lượt tải, phát hành 17/07/2026.'))+card('App Store',V,p('5.0/5 từ 2 đánh giá, ra 10/08/2026.'))+card('Web app',C,p('Đăng nhập để xem sản phẩm, thu nhập.'))+card('KYC',C,p('Họ tên thật, giấy tờ tùy thân, xác minh khuôn mặt.'));
-pages[4]=card('Phạm vi',I,p('Toàn bộ phần này từ 3 tài liệu đào tạo nội bộ; chưa kiểm chứng độc lập.'),'',true)+card('S0',I,p('Miễn phí, trải nghiệm 7 ngày, kiếm khoảng 1 USD/ngày.'),'',true)+card('Smini',I,p('40 USD/suất, thời hạn 18 tháng, tối đa 1 suất/người.'),'')+card('S1',I,p('80 USD/suất, tối đa 2 suất/người; quyền chia sẻ thu nhập 3 năm.'),'')+card('Thu nhập S1',I,'<table class="income"><thead><tr><th>Giai đoạn</th><th>USD/ngày</th></tr></thead><tbody><tr><td>Ngày 1-30</td><td>1.44</td></tr><tr><td>Ngày 31-75</td><td>1.76</td></tr><tr><td>Từ ngày 76</td><td>2.40</td></tr></tbody></table>', '', true);
+pages[4]=card('Phạm vi',I,p('Toàn bộ phần này từ 3 tài liệu đào tạo nội bộ; chưa kiểm chứng độc lập.'),'',true)+card('S0',I,p('Miễn phí, trải nghiệm 7 ngày, kiếm khoảng 1 USD/ngày.'),'',true)+card('Smini',I,p('40 USD/suất, thời hạn 18 tháng, tối đa 1 suất/người.'),'')+card('S1',I,p('80 USD/suất, tối đa 2 suất/người; quyền chia sẻ thu nhập 3 năm.'),'')+card('Thu nhập S1',I,'<table class="income"><thead><tr><th>Giai đoạn</th><th>USD/ngày</th></tr></thead><tbody><tr><td>Ngày 1-30</td><td>1.44</td></tr><tr><td>Ngày 31-75</td><td>1.76</td></tr><tr><td>Từ ngày 76</td><td>2.40</td></tr></tbody></table>', '', true)+card('Thu nhập Smini',I,'<table class="income"><thead><tr><th>Giai đoạn</th><th>Tỷ suất</th><th>USD/ngày</th><th>30 ngày (USD)</th></tr></thead><tbody><tr><td>Giai đoạn 1</td><td>2.0%</td><td>0.80</td><td>24.00</td></tr><tr><td>Giai đoạn 2</td><td>2.2%</td><td>0.88</td><td>26.40</td></tr><tr><td>Giai đoạn 3</td><td>2.5%</td><td>1.00</td><td>30.00</td></tr></tbody></table>', '', true);
 pages[5]=card('Rủi ro pháp lý',U,p('Công ty thành lập 21/05/2026, rất mới.'))+card('Rủi ro tài chính',U,p('Thu nhập cố định 1.8-3.0%/ngày, chưa thấy cơ chế giải thích nguồn bù.'))+card('Rủi ro rút tiền',I,p('Phí rút vượt hạn mức 10-20%; công ty được trì hoãn/từ chối rút.'),'',true);
 pages[6]=card('Website',C,p('luminovagreenai.com/vi/'),'',true)+card('Web app',C,p('app.luminovagreenai.com'),'',true)+card('Tài liệu nội bộ',I,p('3 PDF do người tổng hợp cung cấp.'),'',true);
 pages[7]=card('Gói Smini (Mới)',C,p('<strong>Giá:</strong> 40 USD/phần. <strong>Thời hạn:</strong> 18 tháng. <strong>Tỷ lệ:</strong> Tương đương 1/800 NVIDIA H100. <strong>Giới hạn:</strong> Tối đa 1 phần/người.')+p('<strong>Điều kiện mua S1:</strong> Chỉ được mua gói S1 sau khi giới thiệu thành công 1 người tham gia gói Smini. Tối đa 2 S1 + 1 Smini/người.')+p('<strong>Lý do ra mắt:</strong> Mang đến lựa chọn có giá thấp hơn cho người có ngân sách hạn chế.'))+card('Thu nhập theo giai đoạn',C,'<table class="income"><thead><tr><th>Giai đoạn</th><th>Tỷ suất</th><th>USD/ngày</th><th>30 ngày</th></tr></thead><tbody><tr><td>1</td><td>2.0%</td><td>0.80</td><td>24.00</td></tr><tr><td>2</td><td>2.2%</td><td>0.88</td><td>26.40</td></tr><tr><td>3</td><td>2.5%</td><td>1.00</td><td>30.00</td></tr></tbody></table>', '', true);
 pages[8]=card('Cơ chế thưởng giới thiệu',C,p('Áp dụng chung cho cả S1 và Smini.')+ul(['<strong>Bước 1:</strong> Giới thiệu người mới tham gia gói Smini (40 USD).','<strong>Bước 2:</strong> Khi người mới mua gói thành công, bạn được hưởng hoa hồng theo cấp bậc.','<strong>Bước 3:</strong> Hoa hồng được tính theo % thu nhập hàng ngày của người được giới thiệu (tầng 1-9).'])+'<table class="income"><thead><tr><th>Cấp độ</th><th>Điều kiện</th><th>Thưởng (USD)</th></tr></thead><tbody><tr><td>L1</td><td>≥ 3 thành viên</td><td>3</td></tr><tr><td>L2</td><td>≥ 10 thành viên</td><td>20</td></tr><tr><td>L3</td><td>≥ 50 thành viên</td><td>130</td></tr><tr><td>L4</td><td>≥ 200 thành viên</td><td>450</td></tr><tr><td>L5</td><td>≥ 500 thành viên</td><td>800</td></tr></tbody></table>', '', true);
 let current=-1;const home=document.getElementById('home'),reader=document.getElementById('reader'),panel=document.getElementById('panel'),tabs=document.getElementById('tabs');
-document.getElementById('homegrid').innerHTML=titles.map((t,i)=>'<button class="tile" data-go="'+i+'"><span class="num">0'+(i+1)+'</span><span style="flex:1;margin-left:10px;text-align:left;"><strong style="display:block;margin-bottom:4px;">'+t+'</strong><small style="display:block;color:#666;font-size:12px;line-height:1.4;">'+subs[i]+'</small></span></button>').join('');
+document.getElementById('homegrid').innerHTML=titles.map((t,i)=>'<button class="tile" data-go="'+i+'"><span class="num">0'+(i+1)+'</span><span style="flex:1;margin-left:10px;text-align:left;"><strong style="display:block;margin-bottom:4px;">'+t+'</strong><small style="display:block;color:#666;font-size:13px;line-height:1.4;">'+subs[i]+'</small></span></button>').join('');
 tabs.innerHTML='<button class="tab" data-home>⌂ Trang chủ</button>'+titles.map((t,i)=>'<button class="tab" data-go="'+i+'">'+(i+1)+'. '+t+'</button>').join('');
 function render(){const m=location.hash.match(/^#tab-([1-9])$/);current=m?Number(m[1])-1:-1;home.hidden=current!==-1;reader.hidden=current===-1;if(current>=0){panel.innerHTML='<div class="chapter-head"><h2>'+titles[current]+'</h2><p>'+subs[current]+'</p></div><div class="cards">'+pages[current]+'</div>';document.getElementById('prev').disabled=current===0;document.getElementById('next').disabled=current===8}window.scrollTo(0,0)}
 function go(i){location.hash=i<0?'home':'tab-'+(i+1)}
