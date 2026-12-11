@@ -24,7 +24,7 @@ header{background:#fff;border-bottom:1px solid var(--line)}
 .num{font-size:14px;font-weight:800;border-radius:12px;min-width:44px;height:44px;display:grid;place-items:center;background:#e0ecff;color:#1455b0}
 .tile:nth-child(8) .num{background:#fef3c7;color:#d97706}
 .legend{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:30px}
-.badge{display:inline-block;font-size:10px;font-weight:800;padding:5px 9px;border-radius:7px;border:1px solid;vertical-align:middle;margin-bottom:8px}
+.badge{display:inline-block;font-size:10px;font-weight:800;padding:5px 9px;border-radius:7px;border:1px solid;vertical-align:middle;margin-bottom:8px;margin-right:8px}
 .verified{background:#e6f6ee;color:#14613e}.company{background:#eaf2ff;color:#2056a3}.unknown{background:#fff0e3;color:#98430d}.internal{background:#fff8d8;color:#755800}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 11px;margin-bottom:23px}
 .tab{border:1px solid #d0def0;background:#fff;color:#3d5676;border-radius:11px;padding:10px 13px;font-size:13px;font-weight:700;white-space:nowrap}
@@ -68,7 +68,7 @@ const titles=['Lịch sử & vị trí','Định hướng & sản phẩm','Cơ c
 const subs=['Pháp nhân, tên miền, văn phòng và đội ngũ','Mô hình hoạt động, công suất và kế hoạch','Nguồn thu công bố và phân bổ GPU','Cửa hàng ứng dụng, KYC và điều khoản','Số liệu từ tài liệu đào tạo nội bộ','Các thông tin cần cân nhắc trước quyết định','Tra cứu nguồn công khai và tài liệu nội bộ','Thông tin chi tiết về gói đầu tư mới (40 USD/phần)'];
 const B=(k,t)=>'<span class="badge '+k+'">['+t+']</span>';
 const C=B('company','CÔNG TY TUYÊN BỐ'),V=B('verified','ĐÃ KIỂM CHỨNG'),U=B('unknown','CHƯA KIỂM CHỨNG'),I=B('internal','TÀI LIỆU NỘI BỘ');
-const card=(title,badge,body,source='',wide=false)=>'<article class="card '+(wide?'wide':'')+'"><h3>'+title+'</h3>'+badge+body+(source?'<small>Nguồn: '+source+'</small>':'')+'</article>';
+const card=(title,badge,body,source='',wide=false)=>'<article class="card '+(wide?'wide':'')+'"><h3>'+title+'</h3>'+badge+body+(source?'<small style="display:block; margin-top:10px; color:#666;">Nguồn: '+source+'</small>':'')+'</article>';
 const p=t=>'<p>'+t+'</p>', ul=items=>'<ul>'+items.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
 const pages=[];
 pages[0]=card('Pháp nhân',V,p('Luminova Green Compute Limited (Hong Kong), BRN 80445169, thành lập 21/05/2026, Live.'))+card('Tên miền',V,p('luminovagreenai.com đăng ký 27/05/2026.'))+card('Đội ngũ',C,ul(['Chen Wei — Chairman','Lin Jiayi — CEO','Dr. Suharto Wijaya — CTO','Alexander Rowan — CFO','Chen Siyuan — CMO','Minh Tam Nguyen — CCO','Marco Santos — COO']),'Trang team',true);
@@ -80,7 +80,7 @@ pages[5]=card('Rủi ro pháp lý',U,p('Công ty thành lập 21/05/2026, rất 
 pages[6]=card('Website',C,p('luminovagreenai.com/vi/'),'',true)+card('Web app',C,p('app.luminovagreenai.com'),'',true)+card('Tài liệu nội bộ',I,p('3 PDF do người tổng hợp cung cấp.'),'',true);
 pages[7]=card('Gói Smini (Mới)',C,p('<strong>Giá:</strong> 40 USD/phần. <strong>Thời hạn:</strong> 18 tháng. <strong>Tỷ lệ:</strong> Tương đương 1/800 NVIDIA H100. <strong>Giới hạn:</strong> Tối đa 1 phần/người.')+p('<strong>Lý do ra mắt:</strong> Mang đến lựa chọn có giá thấp hơn cho người có ngân sách hạn chế.'))+card('Thu nhập theo giai đoạn',C,'<table class="income"><tr><th>Giai đoạn</th><th>Tỷ suất</th><th>USD/ngày</th><th>30 ngày</th></tr><tr><td>1</td><td>2.0%</td><td>0.80</td><td>24.00</td></tr><tr><td>2</td><td>2.2%</td><td>0.88</td><td>26.40</td></tr><tr><td>3</td><td>2.5%</td><td>1.00</td><td>30.00</td></tr></table>', '', true);
 let current=-1;const home=document.getElementById('home'),reader=document.getElementById('reader'),panel=document.getElementById('panel'),tabs=document.getElementById('tabs');
-document.getElementById('homegrid').innerHTML=titles.map((t,i)=>'<button class="tile" data-go="'+i+'"><span class="num">0'+(i+1)+'</span><span><strong>'+t+'</strong><small>'+subs[i]+'</small></span></button>').join('');
+document.getElementById('homegrid').innerHTML=titles.map((t,i)=>'<button class="tile" data-go="'+i+'"><span class="num">0'+(i+1)+'</span><span style="flex:1;margin-left:10px;text-align:left;"><strong style="display:block;margin-bottom:4px;">'+t+'</strong><small style="display:block;color:#666;font-size:12px;line-height:1.4;">'+subs[i]+'</small></span></button>').join('');
 tabs.innerHTML='<button class="tab" data-home>⌂ Trang chủ</button>'+titles.map((t,i)=>'<button class="tab" data-go="'+i+'">'+(i+1)+'. '+t+'</button>').join('');
 function render(){const m=location.hash.match(/^#tab-([1-8])$/);current=m?Number(m[1])-1:-1;home.hidden=current!==-1;reader.hidden=current===-1;if(current>=0){panel.innerHTML='<div class="chapter-head"><h2>'+titles[current]+'</h2><p>'+subs[current]+'</p></div><div class="cards">'+pages[current]+'</div>';document.getElementById('prev').disabled=current===0;document.getElementById('next').disabled=current===7}window.scrollTo(0,0)}
 function go(i){location.hash=i<0?'home':'tab-'+(i+1)}
